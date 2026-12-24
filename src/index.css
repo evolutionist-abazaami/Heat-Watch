@@ -1,0 +1,56 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/hanken-grotesk/wght.css';
+@import '@fontsource-variable/schibsted-grotesk/wght.css';
+@import 'maplibre-gl/dist/maplibre-gl.css';
+
+@theme {
+  --font-sans: 'Hanken Grotesk Variable', system-ui, 'Segoe UI', sans-serif;
+  --font-display: 'Schibsted Grotesk Variable', 'Hanken Grotesk Variable', system-ui, sans-serif;
+  --color-navy: #131d29;
+  --color-navy-2: #22303f;
+  --color-page: #f3f5f2;
+  --color-panel: #ffffff;
+  --color-line: #dfe3dd;
+  --color-ink: #131d29;
+  --color-muted: #55616d;
+  --color-accent: #14614a;
+  --color-heat: #c2410c;
+}
+
+body { background: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+h1, h2 { font-family: var(--font-display); letter-spacing: -0.015em; text-wrap: balance; }
+button, select, input, a { outline-offset: 2px; }
+:focus-visible { outline: 2px solid var(--color-accent); }
+aside.bg-navy :focus-visible, .reading :focus-visible { outline-color: #fff; }
+button:not(:disabled), select, label:has(input) { cursor: pointer; }
+.recharts-surface:focus-visible, .recharts-wrapper :focus { outline: none; }
+.recharts-text { font-variant-numeric: tabular-nums; }
+
+/* Map furniture matches the rest of the interface. */
+.maplibregl-map { font-family: var(--font-sans); }
+.maplibregl-ctrl-attrib { font-size: 10px; }
+.maplibregl-ctrl-group:not(:empty) { border-radius: 8px; box-shadow: 0 0 0 1px rgb(19 29 41 / 0.14); overflow: hidden; }
+.maplibregl-ctrl-group button { width: 34px; height: 34px; }
+.maplibregl-ctrl-scale { background: rgb(255 255 255 / 0.8); border-color: var(--color-ink); color: var(--color-ink); }
+
+@layer components {
+  .panel { @apply rounded-xl border border-line bg-panel; }
+  .btn { @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg border border-[#c9d0c8] bg-white px-3.5 text-sm font-semibold transition-colors hover:border-navy disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-[#c9d0c8]; }
+  .btn-primary { @apply border-accent bg-accent text-white hover:border-[#0e4a38] hover:bg-[#0e4a38]; }
+  .btn-quiet { @apply inline-flex min-h-9 items-center gap-1.5 rounded-lg px-2.5 text-sm font-medium text-muted transition-colors hover:bg-page hover:text-ink disabled:cursor-not-allowed disabled:opacity-40; }
+  .field { @apply min-h-10 rounded-lg border border-[#c9d0c8] bg-white px-3 text-sm font-medium transition-colors hover:border-navy; }
+  select.field {
+    appearance: none; padding-right: 34px; background-repeat: no-repeat; background-position: right 11px center;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%2355616d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m1 1.5 5 5 5-5'/%3E%3C/svg%3E");
+  }
+  .link { @apply font-semibold text-accent underline decoration-accent/35 underline-offset-4 hover:decoration-accent; }
+  .tbl { @apply w-full text-[15px] tabular-nums; }
+  .tbl th { @apply border-b border-line px-3 py-2.5 text-left align-bottom text-sm font-medium text-muted; }
+  .tbl thead th { @apply border-b-[#aeb7b0]; }
+  .tbl td { @apply border-b border-line px-3 py-2.5; }
+  .tbl tr > :first-child { @apply pl-0; }
+  .tbl tr > :last-child { @apply pr-0; }
+  .tbl tbody tr:last-child > * { @apply border-b-0; }
+  .tbl .num { @apply text-right; }
+}
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }

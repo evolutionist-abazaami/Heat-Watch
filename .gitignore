@@ -1,0 +1,12 @@
+node_modules
+dist
+*.tsbuildinfo
+.env
+.env.local
+processing/.venv
+processing/work
+__pycache__
+.pytest_cache
+test-results
+playwright-report
+.vercel

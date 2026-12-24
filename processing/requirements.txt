@@ -1,0 +1,10 @@
+rasterio==1.4.3
+geopandas>=1.0
+scikit-learn==1.8.0
+scipy>=1.13
+numpy>=1.26
+requests>=2.32
+pytest>=8
+# Optional back ends
+# earthengine-api>=1.0     (heatwatch.gee_export)
+# supabase>=2.0 is NOT required; heatwatch.publish uses the REST API through requests
